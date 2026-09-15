@@ -19,7 +19,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Optional;
 
@@ -38,15 +37,13 @@ public class Keybinds {
     public static void register() {
         setLocatorPosKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.locator_triangulation.set_locator_pos",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.UNKNOWN.getValue(),
                 LOCATOR_TRIANGULATION_CATEGORY
         ));
 
         setTriangulationPosKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.locator_triangulation.set_triangulation_pos",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.UNKNOWN.getValue(),
                 LOCATOR_TRIANGULATION_CATEGORY
         ));
 
@@ -72,38 +69,34 @@ public class Keybinds {
     }
 
     private static void handleLocatorRelease(Minecraft client) {
-        long window = client.getWindow().handle();
-
-        boolean shiftDown = isKeyDown(window, GLFW.GLFW_KEY_LEFT_SHIFT, GLFW.GLFW_KEY_RIGHT_SHIFT);
-        boolean ctrlDown = isKeyDown(window, GLFW.GLFW_KEY_LEFT_CONTROL, GLFW.GLFW_KEY_RIGHT_CONTROL);
+        boolean shiftDown = isKeyDown(InputConstants.KEY_LSHIFT, InputConstants.KEY_RSHIFT);
+        boolean ctrlDown = isKeyDown(InputConstants.KEY_LCONTROL, InputConstants.KEY_RCONTROL);
 
         if (ctrlDown) {
-            Keybinds.onLocatorPosKeyCtrlRelease(client);
+            Keybinds.onLocatorPosKeyCtrlRelease();
         } else if (shiftDown) {
-            Keybinds.onLocatorPosKeyShiftRelease(client);
+            Keybinds.onLocatorPosKeyShiftRelease();
         } else {
             Keybinds.onLocatorPosKeyRelease(client);
         }
     }
 
     private static void handleTriangulationRelease(Minecraft client) {
-        long window = client.getWindow().handle();
-
-        boolean shift = isKeyDown(window, GLFW.GLFW_KEY_LEFT_SHIFT, GLFW.GLFW_KEY_RIGHT_SHIFT);
-        boolean ctrl = isKeyDown(window, GLFW.GLFW_KEY_LEFT_CONTROL, GLFW.GLFW_KEY_RIGHT_CONTROL);
+        boolean shift = isKeyDown(InputConstants.KEY_LSHIFT, InputConstants.KEY_RSHIFT);
+        boolean ctrl = isKeyDown(InputConstants.KEY_LCONTROL, InputConstants.KEY_RCONTROL);
 
         if (ctrl) {
-            onTriangulationPosKeyCtrlRelease(client);
+            onTriangulationPosKeyCtrlRelease();
         } else if (shift) {
-            onTriangulationPosKeyShiftRelease(client);
+            onTriangulationPosKeyShiftRelease();
         } else {
             onTriangulationPosKeyRelease(client);
         }
     }
 
-    private static boolean isKeyDown(long window, int... keys) {
+    private static boolean isKeyDown(int... keys) {
         for (int key : keys) {
-            if (GLFW.glfwGetKey(window, key) == GLFW.GLFW_PRESS) {
+            if (InputConstants.isKeyDown(key)) {
                 return true;
             }
         }
@@ -127,7 +120,7 @@ public class Keybinds {
         Keybinds.last_first_locator_position = !Keybinds.last_first_locator_position;
     }
 
-    private static void onLocatorPosKeyCtrlRelease(Minecraft client) {
+    private static void onLocatorPosKeyCtrlRelease() {
         if (LocatorState.getPos1() == null || LocatorState.getPos2() == null) {
             ChatUtils.sendModMessage(
                     Component.literal("To get the result, both positions are needed")
@@ -138,7 +131,7 @@ public class Keybinds {
         LocatorDataCommand.handleLocateAll();
     }
 
-    private static void onLocatorPosKeyShiftRelease(Minecraft client) {
+    private static void onLocatorPosKeyShiftRelease() {
         ChatUtils.sendConfirmationMessage("Skipped saving locator position " + (Keybinds.last_first_locator_position ? 2 : 1));
         Keybinds.last_first_locator_position = !Keybinds.last_first_locator_position;
     }
@@ -159,7 +152,7 @@ public class Keybinds {
         last_first_triangulation_position = !last_first_triangulation_position;
     }
 
-    private static void onTriangulationPosKeyCtrlRelease(Minecraft client) {
+    private static void onTriangulationPosKeyCtrlRelease() {
         PlayerInfo pos1 = TriangulationState.getPos1();
         PlayerInfo pos2 = TriangulationState.getPos2();
 
@@ -174,7 +167,7 @@ public class Keybinds {
         result.ifPresent(ChatUtils::sendTriangulationResult);
     }
 
-    private static void onTriangulationPosKeyShiftRelease(Minecraft client) {
+    private static void onTriangulationPosKeyShiftRelease() {
         ChatUtils.sendConfirmationMessage(
                 "Skipped saving triangulation position " +
                         (last_first_triangulation_position ? 2 : 1)
