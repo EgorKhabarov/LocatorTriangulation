@@ -14,8 +14,6 @@
 [![build](https://github.com/EgorKhabarov/LocatorTriangulation/actions/workflows/build.yml/badge.svg)](https://github.com/EgorKhabarov/LocatorTriangulation/actions/workflows/build.yml)
 ![Modrinth Downloads](https://img.shields.io/modrinth/dt/locator-triangulation)
 
-
-
 A client-side Fabric mod that allows determining players' coordinates using triangulation.
 
 The mod calculates coordinates using publicly available data accessible to regular vanilla players and acts solely as a calculator.
@@ -28,6 +26,7 @@ Essentially, all calculations performed by the mod can be done manually with a c
 ### Quick start
 
 <i>The map is for example purposes only.</i>
+
 ![map](images/map.png)
 
 - Run `/locator_pos1` - the mod will remember the locator's state, your current position and your view yaw.
