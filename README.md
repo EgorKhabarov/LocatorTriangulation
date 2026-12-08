@@ -1,16 +1,5 @@
 # Locator Triangulation
 
-<!--
-<a target="_blank" href="https://github.com/EgorKhabarov/LocatorTriangulation">
-    <img src="https://raw.githubusercontent.com/EgorKhabarov/EgorKhabarov.github.io/refs/heads/master/resources/badges/GitHub.svg" alt="GitHub">
-</a>&nbsp;
-<a target="_blank" href="https://github.com/EgorKhabarov/LocatorTriangulation/actions/workflows/build.yml">
-  <img src="https://github.com/EgorKhabarov/LocatorTriangulation/actions/workflows/build.yml/badge.svg" alt="build">
-</a>
-![Modrinth Followers](https://img.shields.io/modrinth/followers/locator-triangulation)
-![Modrinth Game Versions](https://img.shields.io/modrinth/game-versions/locator-triangulation)
--->
-
 [![build](https://github.com/EgorKhabarov/LocatorTriangulation/actions/workflows/build.yml/badge.svg)](https://github.com/EgorKhabarov/LocatorTriangulation/actions/workflows/build.yml)
 ![Modrinth Downloads](https://img.shields.io/modrinth/dt/locator-triangulation)
 
